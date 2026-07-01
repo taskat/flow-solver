@@ -1,0 +1,62 @@
+{
+  "name": "Kotlin & Gradle Dev Container",
+  "runArgs": [
+		"--name",
+		"flow-solver-dev"
+	],
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "configureZshAsDefaultShell": true
+    },
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "installGradle": "true"
+    }
+  },
+
+  "mounts": [
+    "source=//home/taskat/Android/Sdk,target=/home/vscode/android-sdk,type=bind,consistency=cached"
+  ],
+
+  "containerEnv": {
+    "ANDROID_HOME": "/home/vscode/android-sdk",
+    "ANDROID_SDK_ROOT": "/home/vscode/android-sdk"
+  },
+
+  // Customizes the VS Code settings and extensions inside the container
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "java.jdt.ls.java.home": "/usr/lib/jvm/msopenjdk-current",
+        "kotlin.compiler.downloads": "none", // Let Gradle handle Kotlin compilation
+        "gitlens.views.scm.grouped.views": {
+          "commits": false,
+          "branches": false,
+          "remotes": false,
+          "stashes": false,
+          "repositories": false
+        }
+      },
+      "extensions": [
+        "vscjava.vscode-java-pack",      // Essential Java/JDK support
+        "fwcd.kotlin",                    // Kotlin language support
+        "mathiasfroehlich.Kotlin",        // Kotlin syntax highlighting
+        "naco-siren.gradle-project-explorer", // Easy Gradle task management
+        "eamodio.gitlens" // Git superpowers
+      ]
+    }
+  },
+
+  // Use 'portsAttributes' to configure any ports you need open for testing APIs
+  // "forwardPorts": [8080],
+
+  // Run a test/build right after creation so Gradle pulls down the Kotlin compiler immediately
+  "postCreateCommand": "./gradlew build -x test --no-daemon",
+
+  // Ensure we don't run as root for security and file permission matching with host
+  "remoteUser": "vscode"
+}

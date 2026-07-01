@@ -1,0 +1,46 @@
+# ====================================================================
+# Android & Java Build Artifacts
+# ====================================================================
+.gradle/
+build/
+**/build/
+*.apk
+*.ap_
+*.aab
+
+# ====================================================================
+# Android Studio / IntelliJ IDEA Settings
+# ====================================================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# ====================================================================
+# Dev Containers / Containers / Cache
+# ====================================================================
+# Keep your configuration, but ignore temporary run-time state data
+.devcontainer/.workspace-state.json
+.devcontainer/container-env.json
+
+# ====================================================================
+# Gradle Wrapper (DO NOT ignore files needed to execute gradlew)
+# ====================================================================
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!gradlew
+!gradlew.bat
+
+# ====================================================================
+# OS & System Junk Files
+# ====================================================================
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.swp
